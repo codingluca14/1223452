@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cop 3D</title>
+    <link rel="stylesheet" href="Style.css">
+
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div id="hud">
+        <h2>👮 COP RUN</h2>
+        <p>Strecke: <strong id="score">0</strong> m</p>
+        <p>Münzen: <strong id="coin-count">0</strong></p>
+        <p id="magnet-status" hidden>🧲 Magnet aktiv: <strong id="magnet-time">8.0</strong> s</p>
+        <p id="boot-status" hidden>👢 Hochsprung aktiv: <strong id="boot-time">10.0</strong> s</p>
+        <div id="instructions">
+            <p>🧲 Magnet sammeln: zieht Münzen 8 Sekunden an</p>
+            <p>👢 Stiefel sammeln: 10 Sekunden höher springen</p>
+            <p>← / → oder A / D – Spur wechseln</p>
+            <p>↑ oder Leertaste – über Autos springen</p>
+            <p>↓ oder S – ducken / sliden</p>
+            <p>Ampel-Balken: sliden oder Spur wechseln</p>
+            <p>Ab 1000 m: Polizeiautos kommen entgegen – aufs Dach springen und abspringen!</p>
+            <p>Mobil: wischen – Spur, springen oder sliden</p>
+            <p>Musik startet nach deiner ersten Eingabe.</p>
+            <p><strong>V – Anleitung ein-/ausblenden</strong></p>
+        </div>
+    </div>
+
+    <audio
+        id="background-music"
+        src="./assets/fassounds-play-time-fun-upbeat-gaming-birthday-music-259703.mp3"
+        loop
+        preload="auto"
+    ></audio>
+    <audio
+        id="coin-pickup-sound"
+        src="./assets/freesound_gamestudio-drop-coin-384921.mp3"
+        preload="auto"
+    ></audio>
+
+    <div id="loading">Polizist wird geladen...</div>
+
+    <div id="game-over" hidden>
+        <h1>Festgefahren!</h1>
+        <p>Strecke: <strong id="final-score">0</strong> m</p>
+        <p>Münzen: <strong id="final-coins">0</strong></p>
+        <button id="restart" type="button">Nochmal spielen</button>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

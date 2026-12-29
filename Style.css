@@ -1,0 +1,95 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+    background: #87ceeb;
+}
+
+canvas {
+    display: block;
+    touch-action: none;
+}
+
+#hud {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 10;
+    background: #172331dd;
+    color: white;
+    padding: 12px 20px 8px;
+    border-radius: 12px;
+    line-height: 1.35;
+    user-select: none;
+}
+
+#hud h2 {
+    margin: 0 0 8px;
+}
+
+#hud p {
+    margin: 5px 0;
+}
+
+#instructions[hidden] {
+    display: none;
+}
+
+#magnet-status {
+    color: #ffd84d;
+    font-weight: bold;
+}
+
+#boot-status {
+    color: #67ee78;
+    font-weight: bold;
+}
+
+#loading,
+#game-over {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #172331;
+    color: white;
+    padding: 20px 28px;
+    border-radius: 12px;
+    text-align: center;
+    z-index: 20;
+}
+
+#game-over[hidden] {
+    display: none;
+}
+
+#game-over h1 {
+    margin: 0 0 8px;
+}
+
+#restart {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 16px;
+    background: #f4c542;
+    color: #172331;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+@media (max-width: 520px) {
+    #hud {
+        top: 8px;
+        left: 8px;
+        padding: 9px 12px;
+        font-size: 0.85rem;
+        max-width: calc(100vw - 16px);
+    }
+}
+
